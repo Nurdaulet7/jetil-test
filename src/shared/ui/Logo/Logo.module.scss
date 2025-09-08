@@ -1,0 +1,12 @@
+@use "@shared/styles/functions/fluid" as *;
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.icon {
+  max-width: fluid(130, 100);
+  display: block;
+}

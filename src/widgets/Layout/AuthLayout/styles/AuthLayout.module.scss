@@ -1,0 +1,103 @@
+@use "@shared/styles/module" as *;
+
+.root {
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: 1fr;
+  position: relative;
+
+  @include respond-above(laptop) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.aside {
+  display: none;
+
+  @include respond-above(laptop) {
+    display: block;
+    position: sticky;
+    top: 0;
+    height: 100dvh;
+    overflow: hidden;
+    background: color-mix(in oklab, var(--color-primary), white 85%);
+  }
+}
+
+.asideInner {
+  max-width: 600px;
+  margin-inline: auto;
+  height: 100%;
+  display: grid;
+  align-content: center;
+  padding: 48px;
+  text-align: left;
+}
+
+.hero {
+  display: block;
+  width: 100%;
+  max-width: 440px;
+  height: auto;
+  margin: 0 0 24px 0;
+  user-select: none;
+  pointer-events: none;
+}
+
+.title {
+  font-weight: 800;
+  margin: 0 0 8px 0;
+  line-height: 1.1;
+}
+
+.brand {
+  color: var(--color-primary);
+}
+
+.subtitle {
+  opacity: 0.85;
+  @include fluid-text(16, 14);
+}
+
+.main {
+  display: grid;
+  gap: 50px;
+  align-content: center;
+  justify-items: center;
+
+  padding: 24px 16px 48px;
+  background: var(--color-bg);
+  min-height: 100dvh;
+
+  @include respond-above(tablet) {
+    padding: 40px 48px;
+  }
+}
+
+.header {
+  width: min(100%, 600px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.backLink {
+  text-decoration: underline !important;
+  color: var(--color-primary);
+
+  &:focus-visible {
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  @include respond-below(laptop) {
+    font-size: 14px;
+  }
+}
+
+/* Панель с формами: ограничиваем ширину и центрируем */
+.panel {
+  width: min(100%, 600px);
+  margin-inline: auto;
+}

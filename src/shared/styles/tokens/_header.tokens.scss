@@ -1,0 +1,26 @@
+@use "@shared/styles/variables/breakpoints" as bps;
+@use "sass:map";
+@use "sass:math";
+
+:root {
+  --hdr-control-h: 46px;
+  --hdr-pad-x: 16px;
+  --hdr-pad-y: 8px;
+  --hdr-radius: 10px;
+  --hdr-gap: 12px;
+}
+
+@media (max-width: #{math.div(map.get(bps.$breakpoints-map, laptop), 1px) - 0.02}px) {
+  :root {
+    --hdr-control-h: 42px;
+    --hdr-pad-x: 10px;
+    --hdr-pad-y: 6px;
+  }
+}
+@media (max-width: #{math.div(map.get(bps.$breakpoints-map, tablet), 1px) - 0.02}px) {
+  :root {
+    --hdr-control-h: 40px;
+    --hdr-pad-x: 8px;
+    --hdr-pad-y: 6px;
+  }
+}

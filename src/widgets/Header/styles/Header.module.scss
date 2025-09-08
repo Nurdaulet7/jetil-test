@@ -1,0 +1,49 @@
+@use "@shared/styles/module" as *;
+
+.header {
+  font-family: var(--font-family-accent);
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header, 10);
+
+  background: var(--hdr-bg);
+  color: var(--hdr-fg);
+  border-bottom: 1px solid var(--hdr-border-color);
+
+  box-shadow: 0 0 0 transparent;
+  padding-block: var(--hdr-wrapper-pad-y);
+
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  column-gap: 16px;
+  min-height: var(--hdr-control-h);
+}
+
+.actions {
+  @include header-actions-row;
+}
+
+@include respond-below(laptop) {
+  .inner {
+    position: relative;
+  }
+  .inner > :nth-child(2) {
+    @include abs-x;
+  }
+}
+
+.actions {
+  @include respond-below(tablet) {
+    & > *:not(:first-child) {
+      display: none;
+    }
+  }
+}

@@ -1,0 +1,111 @@
+@use "@shared/styles/module" as *;
+
+/* Общая сетка формы */
+.form {
+  display: grid;
+  gap: 12px;
+  width: 100%;
+  font-family: var(--font-family-accent);
+}
+
+/* Заголовки */
+.title {
+  @include fluid-text(32, 24);
+  margin: 0 0 8px 0;
+  font-weight: 600;
+}
+
+.subtitle {
+  @include fluid-text(16, 14);
+  margin: 0 0 8px 0;
+  color: var(--neutral-600);
+}
+
+/* Ряды */
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.footerRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+
+  @include respond-below(laptop) {
+    font-size: 14px;
+  }
+}
+
+/* Ссылки */
+.link {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  color: var(--color-primary);
+
+  &:focus-visible {
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  @include respond-below(laptop) {
+    font-size: 14px;
+  }
+}
+
+/* Поле пароля (для иконки-глазика) */
+.passwordField {
+  position: relative;
+}
+
+/* Сообщение об ошибке под полем */
+.error {
+  //   color: var(--danger-600);
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+/* Разделитель */
+.divider {
+  position: relative;
+  font-size: 14px;
+  font-weight: 500;
+  margin: 8px 0;
+  text-align: center;
+  user-select: none;
+
+  &::after,
+  &::before {
+    background: #e7e7e7;
+    background: var(--color-border);
+    content: "";
+    height: 1px;
+    width: 45%;
+    position: absolute;
+    top: 50%;
+  }
+
+  &::before {
+    left: 0;
+  }
+
+  &::after {
+    right: 0;
+  }
+}
+
+.googleButton {
+  border-width: 2px;
+  color: none;
+
+  & img {
+    background-color: var(--color-bg);
+    border-radius: 50%;
+  }
+}

@@ -1,0 +1,49 @@
+.item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: var(--dd-item-pad-y, 8px) var(--dd-item-pad-x, 10px);
+  background: transparent;
+  color: currentColor;
+  cursor: pointer;
+  border: 0;
+
+  border-left: 2px solid var(--color-border);
+  padding-left: 10px;
+
+  &:hover,
+  &:focus-visible {
+    outline: none;
+    border-color: var(--color-title);
+    color: var(--color-title);
+  }
+}
+
+.active {
+  border-color: var(--color-accent, var(--color-primary));
+  color: var(--color-accent, var(--color-primary));
+
+  @media (any-hover: hover) {
+    &:hover {
+      border-color: var(--color-accent, var(--color-primary));
+      color: var(--color-accent, var(--color-primary));
+    }
+  }
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.text {
+  line-height: 1.2;
+}
+.icon {
+  inline-size: 16px;
+  block-size: 16px;
+  display: block;
+  color: currentColor;
+}

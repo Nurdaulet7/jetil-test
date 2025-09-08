@@ -1,0 +1,53 @@
+@use "@shared/styles/module" as *;
+
+$toggle-width: 40px;
+$toggle-height: 20px;
+$toggle-padding: 2px;
+
+.toggle {
+  position: relative;
+  width: $toggle-width;
+  height: $toggle-height;
+  border: 1px solid var(--color-muted);
+  cursor: pointer;
+  border-radius: $toggle-height;
+  background-color: $neutral-100;
+  transition: background-color 0.15s ease-in-out;
+
+  &:focus-visible {
+    border-color: var(--teal-400);
+  }
+
+  &:focus-visible:not(.toggle--checked) {
+    .toggle__thumb {
+      background-color: var(--teal-400);
+    }
+  }
+
+  &--checked {
+    background-color: $primary-500;
+    border: none;
+
+    .toggle__thumb {
+      background-color: $neutral-100;
+      transform: translateX(calc($toggle-width - $toggle-height));
+    }
+  }
+
+  &--disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  &__thumb {
+    position: absolute;
+    left: $toggle-padding;
+    @include abs-y;
+
+    width: calc($toggle-height - $toggle-padding * 2);
+    height: calc($toggle-height - $toggle-padding * 2);
+    border-radius: 50%;
+    background-color: $neutral-500;
+    transition: transform 0.15s ease-in-out;
+  }
+}

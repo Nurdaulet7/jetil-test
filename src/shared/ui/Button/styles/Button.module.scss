@@ -1,0 +1,162 @@
+@use "@shared/styles/module" as *;
+@use "sass:color";
+
+.button {
+  --button-height: 40px;
+  --button-padding-x: 16px;
+  --button-font-size: 14px;
+  --button-radius: var(--border-radius-lg);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  height: var(--button-height);
+  padding: 0 var(--button-padding-x);
+  font-size: var(--button-font-size);
+  font-weight: var(--font-weight-medium);
+  color: var(--neutral-0);
+
+  border-radius: var(--button-radius);
+  border: none;
+  cursor: pointer;
+  transition:
+    background-color var(--transition-duration),
+    color var(--transition-duration),
+    border-color var(--transition-duration);
+  white-space: nowrap;
+
+  &:disabled {
+    opacity: 0.6;
+    pointer-events: none;
+  }
+
+  &.fullWidth {
+    width: 100%;
+  }
+
+  :global(svg) {
+    width: var(--button-font-size);
+    height: var(--button-font-size);
+    flex-shrink: 0;
+  }
+}
+
+/* ──────────────── Button styles ──────────────── */
+
+.style-primary {
+  background-color: var(--color-primary);
+  color: var(--neutral-0);
+  border: 1px solid transparent;
+
+  @include hover {
+    color: var(--neutral-0);
+    background-color: color.adjust($primary-500, $lightness: -10%);
+  }
+}
+
+.style-secondary {
+  color: var(--neutral-0);
+  background-color: var(--color-accent);
+
+  @include hover {
+    color: var(--neutral-0);
+    background-color: color.adjust($indigo-200, $lightness: -10%);
+  }
+}
+
+.style-outline {
+  background-color: transparent;
+  border: var(--border);
+  color: var(--neutral-900);
+
+  @include hover {
+    color: var(--color-primary);
+    border-color: var(--color-primary);
+  }
+}
+
+.style-ghost {
+  color: var(--neutral-900);
+  background-color: var(--neutral-100);
+
+  @include hover {
+    color: var(--neutral-100);
+    background-color: var(--color-muted);
+  }
+}
+
+.iconOnly {
+  padding: 0 !important;
+  width: var(--button-height);
+  aspect-ratio: 1;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ──────────────── Button sizes ──────────────── */
+
+.size-sm {
+  --button-height: 32px;
+  --button-padding-x: 12px;
+  --button-font-size: 12px;
+}
+
+.size-md {
+  --button-height: 40px;
+  --button-padding-x: 16px;
+  --button-font-size: 14px;
+}
+
+.size-lg {
+  --button-height: 44px;
+  --button-padding-x: 20px;
+  --button-font-size: 16px;
+}
+
+@include respond-below(laptop) {
+  .size-sm {
+    --button-height: 30px;
+    --button-padding-x: 10px;
+    --button-font-size: 12px;
+  }
+
+  .size-md {
+    --button-height: 36px;
+    --button-padding-x: 14px;
+    --button-font-size: 14px;
+  }
+
+  .size-lg {
+    --button-height: 40px;
+    --button-padding-x: 18px;
+    --button-font-size: 15px;
+  }
+
+  .iconOnly {
+    --button-height: 36px;
+  }
+}
+
+/* ──────────────── Loading spinner ──────────────── */
+
+.loading {
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+.loader {
+  width: 1em;
+  height: 1em;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

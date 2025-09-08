@@ -1,0 +1,80 @@
+@use "@shared/styles/module" as *;
+
+.sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: min(88vw, 360px);
+  background: var(--color-bg);
+  border-right: var(--border);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  transform: translateX(-100%);
+  transition: transform 0.24s ease;
+  z-index: var(--z-panel);
+  display: flex;
+  flex-direction: column;
+  isolation: isolate;
+
+  &[data-open="true"] {
+    transform: translateX(0);
+  }
+
+  &[data-open="false"] {
+    .closeFloat {
+      display: none;
+    }
+  }
+
+  @include respond-above(laptop) {
+    @include hide;
+  }
+}
+
+.content {
+  padding: 8px;
+  overflow: auto;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 8px;
+  padding-left: 16px;
+  border-bottom: var(--border);
+
+  --hdr-control-h: 46px;
+  --hdr-pad-x: 16px;
+  --hdr-pad-y: 8px;
+  --hdr-radius: 10px;
+  --hdr-gap: 12px;
+
+  border-bottom: var(--border);
+  display: flex;
+  gap: 8px;
+
+  @include respond-below(laptop) {
+    --hdr-control-h: 42px;
+    --hdr-pad-x: 10px;
+    --hdr-pad-y: 6px;
+  }
+
+  @include respond-below(tablet) {
+    --hdr-control-h: 40px;
+    --hdr-pad-x: 8px;
+    --hdr-pad-y: 6px;
+    padding: 12px;
+    padding-right: 8px;
+  }
+}
+
+.close {
+  @include header-square();
+
+  background: transparent;
+  font-size: 20px;
+
+  @include hover {
+    color: var(--color-danger);
+    background: color-mix(in srgb, var(--color-danger) 10%, transparent);
+  }
+}

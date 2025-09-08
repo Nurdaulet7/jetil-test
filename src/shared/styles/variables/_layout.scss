@@ -1,0 +1,63 @@
+@use "../mixins/media" as *;
+
+:root {
+  // Container
+  --container-width: 1320px;
+  --container-padding-x: 24px;
+
+  // Border
+  --border: 1px solid var(--neutral-300);
+
+  // Border radius
+  --border-radius-xs: 5px;
+  --border-radius-sm: 8px;
+  --border-radius-md: 10px;
+  --border-radius-lg: 25px;
+
+  // Transitions
+  --transition-duration: 0.2s;
+
+  --hdr-wrapper-pad-y: 16px;
+
+  --dropdown-radius: 10px;
+  --dropdown-shadow: 0 12px 30px rgba(0, 0, 0, 0.08), 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+@include respond-below(desktop) {
+  // < 1440px
+  :root {
+    --container-width: 1140px;
+  }
+}
+
+@include respond-below(laptop) {
+  :root {
+    --container-width: 960px;
+    --hdr-wrapper-pad-y: 14px;
+
+    /* Header tokens on laptop- */
+    --hdr-control-h: 42px;
+    --hdr-pad-x: 10px;
+    --hdr-pad-y: 6px;
+  }
+}
+
+@include respond-below(tablet) {
+  :root {
+    --container-width: 720px;
+    --container-padding-x: 16px;
+    --hdr-wrapper-pad-y: 12px;
+
+    /* Header tokens on tablet- */
+    --hdr-control-h: 40px;
+    --hdr-pad-x: 8px;
+    --hdr-pad-y: 6px;
+  }
+}
+
+@include respond-below(mobile) {
+  // < 390px
+  :root {
+    --container-width: 100%;
+  }
+}

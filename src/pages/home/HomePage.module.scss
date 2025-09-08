@@ -1,0 +1,19 @@
+@use "@shared/styles/module" as *;
+
+.mainPage {
+  // background-color: var(--color-bg);
+  // color: var(--color-text);
+  // border: 1px solid var(--color-border);
+
+  // background-color: $emerald-600;
+  padding: var(--space-md);
+  font-size: rem(18);
+}
+
+.buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  flex-wrap: wrap;
+  align-items: center;
+}

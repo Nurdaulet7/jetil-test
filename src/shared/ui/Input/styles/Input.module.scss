@@ -1,0 +1,179 @@
+@use "@shared/styles/module" as *;
+@use "sass:map";
+
+// ─── Input Size Tokens ──────────────────────────────
+
+$input-sizes: (
+  sm: (
+    height: 32px,
+    font-size: 12px,
+    padding-x: 10px,
+    label-font-size: 12px,
+  ),
+  md: (
+    height: 40px,
+    font-size: 14px,
+    padding-x: 12px,
+    label-font-size: 14px,
+  ),
+  lg: (
+    height: 48px,
+    font-size: 16px,
+    padding-x: 14px,
+    label-font-size: 14px,
+  ),
+);
+
+// ─── Wrapper ────────────────────────────────────────
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+
+  &.fullWidth {
+    width: 100%;
+  }
+}
+
+// ─── Label ──────────────────────────────────────────
+
+.label {
+  font-family: var(--font-family-accent);
+  font-weight: var(--font-weight-medium);
+  color: var(--neutral-900);
+}
+
+// ─── Apply Label Font Sizes via Parent Size Class ──
+@each $key, $props in $input-sizes {
+  .size-#{$key} {
+    .label {
+      font-size: map.get($props, label-font-size);
+    }
+
+    .inputContainer {
+      font-size: map.get($props, font-size);
+      padding: 0 map.get($props, padding-x);
+      height: map.get($props, height);
+    }
+  }
+}
+
+// ─── Input Container ───────────────────────────────
+
+.inputContainer {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background-color: var(--neutral-0);
+  border: var(--border);
+  border-radius: var(--border-radius-sm);
+  transition: border-color var(--transition-duration);
+
+  // ─── Variants ─────────────────────────────────────
+  &.outlined {
+    background-color: var(--neutral-0);
+  }
+
+  &.filled {
+    background-color: var(--neutral-100);
+    border: none;
+  }
+
+  &.underlined {
+    border: none;
+    border-bottom: 1px solid var(--color-border);
+    border-radius: 0;
+    padding: 0;
+  }
+
+  // ─── States ──────────────────────────────────────
+  &.error {
+    border-color: var(--color-danger);
+  }
+
+  &:focus-within {
+    border-color: var(--color-primary);
+  }
+}
+
+// ─── Size Modifiers ────────────────────────────────
+
+// @each $key, $props in $input-sizes {
+//   .size-#{$key} .inputContainer {
+//     --input-height: map.get($props, height);
+//     font-size: map.get($props, font-size);
+//     padding: 0 map.get($props, padding-x);
+//     height: var(--input-height);
+//   }
+// }
+
+// ─── Input Element ─────────────────────────────────
+
+.input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: inherit;
+}
+
+// ─── Icons ─────────────────────────────────────────
+
+.iconLeft,
+.iconRight {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  // color: var(--color-muted);
+  color: var(--color-text);
+  cursor: default;
+
+  svg {
+    width: 1.15em;
+    // color: var(--neutral-700);
+  }
+}
+
+.iconRight {
+  margin-left: 8px;
+
+  &.clickable {
+    cursor: pointer;
+  }
+}
+
+.iconLeft {
+  margin-right: 8px;
+}
+
+// ─── Error Message ─────────────────────────────────
+
+.errorMessage {
+  font-size: 12px;
+  color: var(--color-danger);
+}
+
+.size-lg .errorMessage {
+  font-size: 14px;
+}
+
+.asterisk {
+  color: var(--color-danger);
+  margin-left: 4px;
+  font-weight: bold;
+}
+
+// ─── Search Cleanup (for Chrome/Safari) ────────────
+
+input[type="search"]::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+  display: none;
+}
+
+input[type="search"]::-webkit-search-decoration,
+input[type="search"]::-webkit-search-results-button,
+input[type="search"]::-webkit-search-results-decoration {
+  display: none;
+}

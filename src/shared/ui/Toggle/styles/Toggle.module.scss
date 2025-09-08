@@ -1,0 +1,86 @@
+@use "@shared/styles/module" as *;
+@use "sass:map";
+
+// ─── Size Tokens ──────────────────────────────
+
+$toggle-sizes: (
+  sm: (
+    width: 32px,
+    height: 16px,
+    padding: 2px,
+  ),
+  md: (
+    width: 40px,
+    height: 20px,
+    padding: 2px,
+  ),
+  lg: (
+    width: 48px,
+    height: 24px,
+    padding: 3px,
+  ),
+);
+
+// ─── Base ─────────────────────────────────────
+
+.toggle {
+  position: relative;
+  border: 1px solid var(--color-muted);
+  cursor: pointer;
+  background-color: $neutral-100;
+  transition: background-color 0.15s ease-in-out;
+  flex-shrink: 0;
+
+  &:focus-visible {
+    border-color: var(--teal-400);
+  }
+
+  &:focus-visible:not(.toggle--checked) .toggle__thumb {
+    background-color: var(--teal-400);
+  }
+
+  &--checked {
+    background-color: $primary-500;
+    border: none;
+  }
+
+  &--disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  &__thumb {
+    position: absolute;
+    @include abs-y;
+    border-radius: 50%;
+    background-color: $neutral-500;
+    transition: transform 0.15s ease-in-out;
+  }
+}
+
+// ─── Size Modifiers ──────────────────────────
+@each $size, $props in $toggle-sizes {
+  $width: map.get($props, width);
+  $height: map.get($props, height);
+  $padding: map.get($props, padding);
+  $thumb-size: $height - ($padding * 2);
+  $translate-x: $width - $height;
+
+  .toggle--#{$size} {
+    width: $width;
+    height: $height;
+    padding: $padding;
+    border-radius: $height;
+
+    .toggle__thumb {
+      left: $padding;
+      width: $thumb-size;
+      height: $thumb-size;
+    }
+
+    &.toggle--checked .toggle__thumb {
+      background-color: $neutral-100;
+      transform: translateX($translate-x);
+    }
+  }
+}

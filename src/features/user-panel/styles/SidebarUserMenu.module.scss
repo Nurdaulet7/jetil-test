@@ -1,0 +1,87 @@
+@use "@shared/styles/module" as *;
+
+.guestBlock {
+  padding: 14px 6px;
+  border-bottom: 1px solid var(--color-border);
+  margin-top: -8px;
+  display: flex;
+  gap: 8px;
+
+  @include respond-below(tablet) {
+    padding: 12px 0;
+  }
+}
+
+.loginBtn,
+.regBtn {
+  @include header-control();
+  width: 100%;
+  border: 1px solid transparent;
+}
+
+.loginBtn {
+  color: var(--color-primary);
+  background: var(--hdr-hover-bg-primary);
+  border-color: var(--color-primary);
+
+  @include hover {
+    background: var(--hdr-active-bg-primary);
+  }
+}
+
+.regBtn {
+  color: var(--color-accent, var(--color-primary));
+  background: var(--hdr-hover-bg-accent);
+  border-color: var(--color-accent, var(--color-primary));
+
+  @include hover {
+    background: var(--hdr-active-bg-accent);
+  }
+}
+
+.accountSection {
+  // background: var(--panel-bg);
+  background-color: #f6f7f9;
+  // background-color: var(--hdr-hover-bg-accent);
+
+  @include respond-above(tablet) {
+    display: none;
+  }
+
+  & > *:last-child > *:first-child > *:first-child > :first-child {
+    border-top: 1px solid var(--color-border) !important;
+    padding-top: 12px;
+  }
+}
+
+/* Пункты внутри секции аккаунта */
+.sectionItem {
+  border: none !important;
+  width: 100%;
+  margin-left: -8px;
+
+  @include hover {
+    color: var(--color-accent, var(--color-primary)) !important;
+  }
+}
+
+.userTitle {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  text-align: start;
+}
+.name {
+  font-weight: 600;
+  // color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.email {
+  font-size: 12px;
+  // color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

@@ -1,0 +1,54 @@
+@use "@shared/styles/module" as *;
+
+.burger {
+  @include header-square();
+  position: relative;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  display: none;
+
+  @include respond-below(laptop) {
+    display: inline-flex;
+  }
+
+  @include hover {
+    background: var(--hdr-hover-bg-accent);
+    color: var(--color-accent);
+
+    & .bar {
+      background: currentColor;
+
+      &::before,
+      &::after {
+        background: currentColor;
+      }
+    }
+  }
+}
+
+.bar {
+  position: relative;
+  width: 20px;
+  height: 2px;
+  background: var(--neutral-700);
+  border-radius: 2px;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    width: 20px;
+    height: 2px;
+    background: var(--neutral-700);
+    border-radius: 2px;
+  }
+
+  &::before {
+    top: -6px;
+  }
+  &::after {
+    top: 6px;
+  }
+}

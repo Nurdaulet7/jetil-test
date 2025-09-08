@@ -1,0 +1,39 @@
+[data-theme="dark"] {
+  --color-bg: var(--neutral-900);
+  --color-text: var(--neutral-100);
+  --color-title: var(--neutral-0); /* фикс: заголовки должны быть светлыми на dark */
+  --color-border: var(--neutral-700);
+
+  --color-primary: var(--primary-500);
+  --color-accent: var(--primary-500);
+
+  --color-link: var(--blue-200);
+  --color-danger: var(--red-200);
+  --color-warning: var(--yellow-500);
+  --color-success: var(--emerald-200);
+  --color-muted: var(--neutral-400);
+
+  /* Derived: Header */
+  --hdr-bg: var(--color-bg);
+  --hdr-border-color: var(--color-border);
+  --hdr-fg: var(--color-text);
+  --hdr-hover-bg: color-mix(in srgb, var(--color-accent, var(--color-primary)) 18%, transparent);
+  --hdr-active-bg: color-mix(in srgb, var(--color-accent, var(--color-primary)) 18%, transparent);
+  --hdr-icon: var(--neutral-100);
+
+  /* Header hover/active backgrounds (separate) */
+  --hdr-hover-bg-accent: color-mix(in srgb, var(--color-accent) 18%, transparent);
+  --hdr-active-bg-accent: color-mix(in srgb, var(--color-accent) 18%, transparent);
+  --hdr-hover-bg-primary: color-mix(in srgb, var(--color-primary) 18%, transparent);
+  --hdr-active-bg-primary: color-mix(in srgb, var(--color-primary) 18%, transparent);
+
+  /* Derived: Panel/Sidebar */
+  --panel-bg: var(--color-bg);
+  --panel-border-color: var(--color-border);
+  --panel-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+  --panel-danger-hover: color-mix(in srgb, var(--color-danger) 16%, transparent);
+
+  /* Text aliases */
+  --text-primary: var(--color-text);
+  --text-secondary: color-mix(in srgb, var(--color-text) 65%, transparent);
+}

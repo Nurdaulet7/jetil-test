@@ -1,0 +1,271 @@
+@use "@shared/styles/module" as *;
+
+[data-variant="primary"] {
+  --dd-fg: var(--color-primary);
+}
+[data-variant="accent"] {
+  --dd-fg: var(--color-accent, var(--color-primary));
+}
+
+.scope {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.trigger {
+  @include header-control();
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    box-shadow 0.2s,
+    border-color 0.2s;
+
+  &:hover {
+    background: color-mix(in srgb, var(--dd-fg) 12%, transparent);
+    color: var(--dd-fg);
+  }
+  &.active,
+  &[data-state="open"] {
+    background: color-mix(in srgb, var(--dd-fg) 12%, transparent);
+    color: var(--dd-fg);
+  }
+
+  &:focus-visible {
+    outline: 3px solid color-mix(in srgb, var(--dd-fg, var(--color-primary)) 70%, transparent);
+  }
+}
+.triggerInner {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.chevron {
+  white-space: nowrap;
+  width: 12px;
+  height: 12px;
+  margin-left: 6px;
+  transition: transform 0.2s;
+}
+.trigger[data-state="open"] .chevron {
+  transform: rotate(180deg);
+}
+
+/* локальные токены dropdown */
+:root {
+  --dropdown-radius: 10px;
+  --dd-item-pad-x: 10px;
+  --dd-item-pad-y: 8px;
+  --dd-menu-pad-y: 6px;
+  --dd-shadow-light: 0 12px 30px rgba(0, 0, 0, 0.08), 0 2px 8px rgba(0, 0, 0, 0.06);
+  --dd-shadow-dark: 0 12px 30px rgba(0, 0, 0, 0.4), 0 2px 8px rgba(0, 0, 0, 0.28);
+}
+
+/* menu */
+.menu {
+  font-family: var(--font-family-accent);
+
+  max-width: 300px;
+  min-width: 200px;
+  max-height: 350px;
+  padding: var(--dd-menu-pad-y);
+  border: var(--border);
+  border-radius: 0 0 var(--dropdown-radius) var(--dropdown-radius);
+  background: var(--color-bg);
+  z-index: var(--z-dropdown);
+  // box-shadow: var(--dd-shadow-light);
+}
+.menu[data-theme="dark"] {
+  box-shadow: var(--dd-shadow-dark);
+}
+
+.menu[data-side="top"] {
+  transform-origin: bottom;
+}
+.menu[data-side="bottom"] {
+  transform-origin: top;
+}
+.menu[data-side="left"] {
+  transform-origin: right;
+}
+.menu[data-side="right"] {
+  transform-origin: left;
+}
+
+/* сдвиг до линии низа хедера. если var не задана — fallback 16px */
+@supports (translate: 1px) {
+  .menu[data-side="bottom"] {
+    translate: 0 var(--hdr-wrapper-pad-y, 16px);
+  }
+  .menu[data-side="top"] {
+    translate: 0 calc(-1 * var(--hdr-wrapper-pad-y, 16px));
+  }
+}
+@supports not (translate: 1px) {
+  .menu[data-side="bottom"] {
+    margin-top: var(--hdr-wrapper-pad-y, 16px);
+  }
+  .menu[data-side="top"] {
+    margin-bottom: var(--hdr-wrapper-pad-y, 16px);
+  }
+}
+
+/* items */
+.item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: var(--dd-item-pad-y) var(--dd-item-pad-x);
+  border-radius: 8px;
+  cursor: pointer;
+
+  &:where([data-disabled]) {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  &:focus,
+  &:hover {
+    outline: none;
+    color: var(--dd-fg);
+    background: color-mix(in srgb, var(--dd-fg) 10%, transparent);
+  }
+
+  &.active,
+  &[data-state="checked"],
+  &[aria-current="page"] {
+    color: var(--dd-fg);
+  }
+
+  /* радио-варианты */
+  &[data-kind="radio"] {
+    .indicator {
+      order: 0;
+    }
+    .itemLabel {
+      order: 1;
+    }
+  }
+  &[data-kind="radio"][data-indicator="right"] {
+    .indicator {
+      order: 2;
+      margin-left: auto;
+    }
+    .itemLabel {
+      order: 1;
+    }
+  }
+  &[data-kind="radio"][data-indicator="none"] {
+    .indicator {
+      display: none;
+    }
+  }
+}
+
+.indicator {
+  display: inline-flex;
+  justify-content: center;
+  inline-size: 24px;
+  block-size: 18px;
+}
+.itemLabel {
+}
+
+/* separator */
+.separator {
+  height: 1px;
+  margin: 6px 4px;
+  background: var(--color-border);
+  border-radius: 1px;
+}
+
+/* animations */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (scale: 1) {
+    .menu[data-state="open"] {
+      animation: dd-in 0.14s ease-out;
+    }
+    .menu[data-state="closed"] {
+      animation: dd-out 0.1s ease-in;
+    }
+    @keyframes dd-in {
+      from {
+        opacity: 0;
+        scale: 0.98;
+      }
+      to {
+        opacity: 1;
+        scale: 1;
+      }
+    }
+    @keyframes dd-out {
+      from {
+        opacity: 1;
+        scale: 1;
+      }
+      to {
+        opacity: 0;
+        scale: 0.98;
+      }
+    }
+  }
+  @supports not (scale: 1) {
+    .menu[data-state="open"] {
+      animation: dd-fade-in 0.12s ease-out;
+    }
+    .menu[data-state="closed"] {
+      animation: dd-fade-out 0.1s ease-in;
+    }
+    @keyframes dd-fade-in {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+    @keyframes dd-fade-out {
+      from {
+        opacity: 1;
+      }
+      to {
+        opacity: 0;
+      }
+    }
+  }
+}
+
+/* пункт-триггер сабменю */
+.subTrigger {
+  justify-content: space-between;
+  /* подуспокоим фон на hover — оставляем логику .item */
+}
+.subLabel {
+  pointer-events: none;
+}
+.subRight {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 16px;
+}
+.caretRight {
+  width: 12px;
+  height: 12px;
+  transform: rotate(-90deg);
+  opacity: 0.7;
+}
+
+/* само сабменю — чуть уже/выше */
+.subMenu {
+  min-width: 220px;
+  border-radius: var(--dropdown-radius);
+}

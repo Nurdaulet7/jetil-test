@@ -1,0 +1,143 @@
+@use "../variables/breakpoints" as *;
+@use "sass:map";
+@use "sass:math";
+@use "sass:meta";
+
+@mixin fluid-text($max: 70, $min: 30) {
+  $minVW: map.get($breakpoints-map, mobile); // 390px
+  $maxVW: map.get($breakpoints-map, wide); // 1600px
+
+  // Удалим px, чтобы стало чистое число
+  $minVWNum: math.div($minVW, 1px);
+  $maxVWNum: math.div($maxVW, 1px);
+
+  $slope: math.div(($max - $min), ($maxVWNum - $minVWNum));
+
+  font-size: clamp(#{$min}px, calc(#{$min}px + #{$slope} * (100vw - #{$minVW})), #{$max}px);
+}
+
+/* Visibility / Display Utils */
+@mixin hide {
+  opacity: 0;
+  visibility: hidden;
+}
+
+@mixin show {
+  opacity: 1;
+  visibility: visible;
+}
+
+@mixin visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  border: 0 !important;
+  padding: 0 !important;
+  white-space: nowrap !important;
+  clip-path: inset(100%) !important;
+  clip: rect(0 0 0 0) !important;
+  overflow: hidden !important;
+}
+
+/* Positioning Utils */
+
+@mixin abs-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+}
+
+@mixin abs-x {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+}
+
+@mixin abs-y {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+}
+
+/* Flex/Grid Utils */
+
+@mixin flex-center($inline: false) {
+  @if $inline {
+    display: inline-flex;
+  } @else {
+    display: flex;
+  }
+
+  justify-content: center;
+  align-items: center;
+}
+
+@mixin square($size) {
+  width: $size;
+  height: $size;
+}
+
+/* Text / Typography */
+
+@mixin ellipsis {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+@mixin placeholder-color($color) {
+  &::placeholder {
+    color: $color;
+    opacity: 1;
+  }
+
+  &::-webkit-input-placeholder {
+    color: $color;
+    opacity: 1;
+  }
+
+  &:-ms-input-placeholder {
+    color: $color;
+    opacity: 1;
+  }
+}
+
+/* Transforms / Effects */
+
+@mixin transform($value) {
+  transform: $value;
+  -webkit-transform: $value;
+}
+
+@mixin transform-origin($origin) {
+  transform-origin: $origin;
+  -webkit-transform-origin: $origin;
+}
+
+@mixin transition($value...) {
+  transition: $value;
+  -webkit-transition: $value;
+}
+
+@mixin box-shadow($inset: null, $x: 0, $y: 0, $blur: 10px, $spread: 0, $color: rgba(0, 0, 0, 0.2)) {
+  $inset-str: if($inset == null, "", "#{$inset} ");
+  box-shadow: $inset-str#{$x} #{$y} #{$blur} #{$spread} #{$color};
+}
+
+/* Layout helpers */
+
+@mixin full-vw-centered-line($property: top) {
+  position: relative;
+
+  &::before {
+    @include abs-x;
+
+    content: "";
+    #{$property}: 0;
+    width: 100vw;
+    height: 1px;
+    background-color: var(--neutral-400);
+  }
+}

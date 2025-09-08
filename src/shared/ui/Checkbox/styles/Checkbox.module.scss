@@ -1,0 +1,108 @@
+@use "@shared/styles/module" as *;
+@use "sass:map";
+
+$checkbox-sizes: (
+  sm: 16px,
+  md: 18px,
+  lg: 20px,
+);
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.label {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+  gap: 8px;
+}
+
+.input {
+  appearance: none;
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+
+  &:checked + .box {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+
+    .checkIcon {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  &:focus-visible + .box {
+    outline: 2px solid var(--teal-400);
+    outline-offset: 2px;
+  }
+
+  &:disabled + .box {
+    background-color: var(--color-light-gray);
+    border-color: var(--color-border);
+    cursor: not-allowed;
+  }
+}
+
+.box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--neutral-400);
+  background-color: var(--neutral-0);
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.checkIcon {
+  color: var(--neutral-0);
+  width: 12px;
+  height: 12px;
+  opacity: 0;
+  transform: scale(0);
+  transition: all 0.2s ease;
+}
+
+// Size modifiers
+@each $size, $value in $checkbox-sizes {
+  .size-#{$size} {
+    .box {
+      width: $value;
+      height: $value;
+    }
+
+    .checkIcon {
+      width: $value;
+      height: $value;
+    }
+  }
+}
+
+.text {
+  font-size: 14px;
+  color: var(--neutral-900);
+}
+
+.input:not(:checked) ~ .text {
+  opacity: 0.8;
+}
+.error {
+  font-size: 12px;
+  color: var(--color-danger);
+}
+
+.disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.errorState .box {
+  border-color: var(--color-danger);
+}

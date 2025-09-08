@@ -1,0 +1,88 @@
+@use "../variables/colors" as *;
+
+:root {
+  // Neutral
+  --neutral-0: #{$neutral-0};
+  --neutral-50: #{$neutral-50};
+  --neutral-100: #{$neutral-100};
+  --neutral-200: #{$neutral-200};
+  --neutral-300: #{$neutral-300};
+  --neutral-400: #{$neutral-400};
+  --neutral-450: #{$neutral-450};
+  --neutral-500: #{$neutral-500};
+  --neutral-700: #{$neutral-700};
+  --neutral-900: #{$neutral-900};
+
+  // Red
+  --red-50: #{$red-50};
+  --red-200: #{$red-200};
+  --red-500: #{$red-500};
+  --red-700: #{$red-700};
+
+  // Rose
+  --rose-200: #{$rose-200};
+  --rose-400: #{$rose-400};
+  --rose-600: #{$rose-600};
+
+  // Amber
+  --amber-50: #{$amber-50};
+  --amber-200: #{$amber-200};
+  --amber-400: #{$amber-400};
+  --amber-600: #{$amber-600};
+
+  // Emerald
+  --emerald-50: #{$emerald-50};
+  --emerald-200: #{$emerald-200};
+  --emerald-400: #{$emerald-400};
+  --emerald-600: #{$emerald-600};
+
+  // Blue
+  --blue-50: #{$blue-50};
+  --blue-200: #{$blue-200};
+  --blue-500: #{$blue-500};
+  --blue-700: #{$blue-700};
+
+  // Teal
+  --teal-200: #{$teal-200};
+  --teal-400: #{$teal-400};
+  --teal-600: #{$teal-600};
+
+  // Indigo
+  --indigo-50: #{$indigo-50};
+  --indigo-200: #{$indigo-200};
+  --indigo-400: #{$indigo-400};
+  --indigo-600: #{$indigo-600};
+
+  // Purple
+  --purple-200: #{$purple-200};
+  --purple-400: #{$purple-400};
+  --purple-600: #{$purple-600};
+
+  // Pink
+  --pink-500: #{$pink-500};
+
+  // Orange
+  --orange-500: #{$orange-500};
+
+  // Yellow
+  --yellow-500: #{$yellow-500};
+
+  // Green
+  --green-500: #{$green-500};
+
+  // MiddleGreen
+  --middle-green-500: #{$middle-green-500};
+
+  // Ultramarine
+  --ultramarine-500: #{$ultramarine-500};
+
+  // SlateBlue
+  --slate-blue-500: #{$slate-blue-500};
+
+  // Brown
+  --brown-500: #{$brown-500};
+
+  // Custom School Colors
+  --primary-500: #{$primary-500};
+  --secondary-50: #{$secondary-50};
+}

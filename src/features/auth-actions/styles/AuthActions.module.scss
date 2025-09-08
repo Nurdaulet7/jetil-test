@@ -1,0 +1,33 @@
+@use "@shared/styles/module" as *;
+
+.btn {
+  @include header-control();
+  text-decoration: none;
+  background: transparent;
+
+  &:hover {
+    color: var(--color-accent, var(--color-primary));
+    border-color: color-mix(in srgb, var(--color-accent, var(--color-primary)) 50%, transparent);
+    background: color-mix(in srgb, var(--color-accent, var(--color-primary)) 10%, transparent);
+  }
+
+  &:focus-visible {
+    outline: none;
+    color: var(--color-accent);
+    box-shadow: 0 0 0 3px
+      color-mix(in srgb, var(--color-accent, var(--color-primary)) 75%, transparent);
+  }
+}
+
+.icon {
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+  color: currentColor;
+}
+
+.label {
+  @include respond-below(laptop) {
+    display: none;
+  }
+}

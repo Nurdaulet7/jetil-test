@@ -1,0 +1,42 @@
+@use "@shared/styles/variables/breakpoints" as bps;
+@use "sass:map";
+@use "sass:math";
+
+@mixin respond-above($key) {
+  @if map.has-key(bps.$breakpoints-map, $key) {
+    $val: map.get(bps.$breakpoints-map, $key);
+    @media (min-width: $val) {
+      @content;
+    }
+  } @else {
+    @warn "Unknown breakpoint `#{$key}`";
+  }
+}
+
+@mixin respond-below($key) {
+  @if map.has-key(bps.$breakpoints-map, $key) {
+    $val: map.get(bps.$breakpoints-map, $key);
+    $max: math.div($val, 1px) - 0.02;
+    @media (max-width: #{$max}px) {
+      @content;
+    }
+  } @else {
+    @warn "Unknown breakpoint `#{$key}`";
+  }
+}
+
+@mixin hover($hasActiveEffectOnMobile: true) {
+  @media (any-hover: hover) {
+    &:hover {
+      @content;
+    }
+  }
+
+  @if ($hasActiveEffectOnMobile) {
+    @media (any-hover: none) {
+      &:active {
+        @content;
+      }
+    }
+  }
+}

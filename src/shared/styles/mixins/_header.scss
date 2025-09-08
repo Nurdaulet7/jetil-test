@@ -1,0 +1,32 @@
+@use "sass:map";
+
+@mixin header-control($pad-x: null, $pad-y: null) {
+  $h: var(--hdr-control-h);
+  $px: if($pad-x == null, var(--hdr-pad-x), $pad-x);
+  $py: if($pad-y == null, var(--hdr-pad-y), $pad-y);
+
+  height: $h;
+  padding: $py $px;
+  border-radius: var(--hdr-radius);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  gap: 8px;
+}
+
+@mixin header-square {
+  width: var(--hdr-control-h);
+  height: var(--hdr-control-h);
+  border-radius: var(--hdr-radius);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin header-actions-row {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--hdr-gap);
+}

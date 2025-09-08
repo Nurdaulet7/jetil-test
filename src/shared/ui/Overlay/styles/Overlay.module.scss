@@ -1,0 +1,20 @@
+@use "@shared/styles/module" as *;
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: color-mix(in srgb, var(--color-bg) 10%, black);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+  z-index: var(--z-modal);
+
+  &[data-open="true"] {
+    opacity: 0.5;
+    pointer-events: auto;
+  }
+
+  @include respond-above(laptop) {
+    @include hide;
+  }
+}

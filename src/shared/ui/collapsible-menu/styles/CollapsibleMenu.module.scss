@@ -1,0 +1,215 @@
+@use "@shared/styles/module" as *;
+
+/* Варианты: весь цвет и подложки приходят из root-токенов темы */
+[data-variant="primary"] {
+  --cm-fg: var(--color-primary);
+  --cm-hover-bg: var(--hdr-hover-bg-primary);
+  --cm-active-bg: var(--hdr-active-bg-primary);
+}
+[data-variant="accent"] {
+  --cm-fg: var(--color-accent, var(--color-primary));
+  --cm-hover-bg: var(--hdr-hover-bg-accent);
+  --cm-active-bg: var(--hdr-active-bg-accent);
+}
+
+.list,
+.subList {
+  font-family: var(--font-family-accent);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+}
+.list {
+  gap: 4px;
+}
+
+.section {
+  border-radius: 8px;
+}
+
+.section[data-variant="primary"] {
+  --cm-fg: var(--color-primary);
+  --cm-hover-bg: var(--hdr-hover-bg-primary);
+  --cm-active-bg: var(--hdr-active-bg-primary);
+}
+.section[data-variant="accent"] {
+  --cm-fg: var(--color-accent, var(--color-primary));
+  --cm-hover-bg: var(--hdr-hover-bg-accent);
+  --cm-active-bg: var(--hdr-active-bg-accent);
+}
+
+.sectionButton {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  color: var(--text-primary);
+  cursor: pointer;
+
+  @include hover {
+    color: var(--cm-fg);
+    background: var(--cm-hover-bg);
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--cm-fg);
+  }
+
+  &[aria-expanded="true"] {
+    background: none;
+    color: var(--cm-fg);
+  }
+}
+
+.left {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.right {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.icon {
+  display: inline-block;
+}
+.title {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.addon {
+  opacity: 0.95;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.caretWrap {
+  inline-size: 12px;
+  block-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.caret {
+  inline-size: 12px;
+  block-size: 12px;
+  transition: transform 0.18s;
+}
+.section[data-open="true"] .caret {
+  transform: rotate(180deg);
+}
+
+.panel {
+  overflow: hidden;
+  max-height: 0;
+  opacity: 0;
+  margin-left: 8px;
+  padding-left: 8px;
+  transition:
+    max-height 0.22s ease,
+    opacity 0.22s ease,
+    padding 0.22s ease;
+}
+.panel[data-open="true"] {
+  max-height: 480px;
+  opacity: 1;
+  padding-top: 4px;
+  padding-bottom: 6px;
+}
+
+/* Листовой пункт */
+.item {
+}
+
+/* Вариант на уровне пункта (если нужен override внутри секции) */
+.item[data-variant="primary"] {
+  --cm-fg: var(--color-primary);
+  --cm-hover-bg: var(--hdr-hover-bg-primary);
+  --cm-active-bg: var(--hdr-active-bg-primary);
+}
+.item[data-variant="accent"] {
+  --cm-fg: var(--color-accent, var(--color-primary));
+  --cm-hover-bg: var(--hdr-hover-bg-accent);
+  --cm-active-bg: var(--hdr-active-bg-accent);
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  padding-left: 10px;
+  border-radius: 8px;
+  text-decoration: none;
+  background: transparent;
+  color: var(--text-primary);
+
+  @include hover {
+    color: var(--cm-fg);
+    background: var(--cm-hover-bg);
+    border-left-color: var(--cm-fg);
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--cm-fg);
+  }
+}
+
+.active,
+.item[data-active="true"] .link {
+  color: var(--cm-fg);
+  border-left-color: var(--cm-fg);
+}
+
+.root[data-context="sidebar"] {
+  .sectionButton,
+  .link {
+    @include hover {
+      background: transparent;
+    }
+  }
+
+  .panel .item .link {
+    background: transparent;
+    border-radius: 0;
+    border-left: 2px solid var(--color-border);
+    padding-left: 10px;
+
+    &:hover,
+    &:focus-visible {
+      outline: none;
+      border-color: var(--color-title);
+      color: var(--color-title);
+    }
+  }
+
+  .panel .item[data-active="true"] .link,
+  .panel .link.active {
+    color: var(--cm-fg);
+    border-left-color: var(--cm-fg);
+
+    &:hover,
+    &:focus-visible {
+      outline: none;
+      border-color: var(--cm-fg);
+      color: var(--cm-fg);
+    }
+  }
+
+  .section[data-active="true"] .sectionButton {
+    color: var(--cm-fg);
+    background: none;
+  }
+}

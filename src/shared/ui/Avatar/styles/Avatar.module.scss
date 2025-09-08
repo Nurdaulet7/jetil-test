@@ -1,0 +1,44 @@
+@use "@shared/styles/module" as *;
+
+.avatar {
+  @include flex-center(true);
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.sm {
+  inline-size: 36px;
+  block-size: 36px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.md {
+  inline-size: 48px;
+  block-size: 48px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.lg {
+  inline-size: 64px;
+  block-size: 64px;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.fallback {
+  width: 100%;
+  height: 100%;
+  @include flex-center(true);
+  color: var(--color-accent, var(--color-primary));
+  background: color-mix(in srgb, var(--color-accent, var(--color-primary)) 18%, transparent);
+  user-select: none;
+}

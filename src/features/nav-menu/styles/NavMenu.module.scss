@@ -1,0 +1,41 @@
+@use "@shared/styles/module" as *;
+
+.nav {
+  @include respond-below(laptop) {
+    display: none;
+  }
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.item {
+  display: inline-flex;
+}
+
+.link {
+  @include header-control();
+  text-decoration: none;
+  color: var(--hdr-fg);
+  border: 1px solid transparent;
+
+  @include hover {
+    color: var(--color-primary);
+    background: var(--hdr-hover-bg-primary);
+  }
+}
+
+.active {
+  color: var(--color-primary);
+  background: var(--hdr-active-bg-primary);
+}
+
+.dropdown {
+  font-family: var(--font-family-accent);
+}
